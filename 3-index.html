@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شروق</title>
+<meta name="theme-color" content="#0b1026">
+<meta name="description" content="حاجة صغيرة عملتها وأنا بفكر فيكي.">
+<meta property="og:title" content="شروق">
+<meta property="og:description" content="حاجة صغيرة عملتها وأنا بفكر فيكي 🌅">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='58' r='26' fill='%23ffb48f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color:#fff6ea;
+    background:#0b1026;
+    min-height:100dvh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .sky{
+    position:fixed;inset:0;z-index:-1;overflow:hidden;
+    background:linear-gradient(180deg,#070a1e 0%,#1a1240 26%,#3a2354 48%,#773d62 69%,#bf6567 84%,#eda07a 95%,#ffc79a 100%);
+  }
+  .glow{
+    position:absolute;left:50%;bottom:-20vh;width:130vw;height:62vh;transform:translateX(-50%);
+    background:radial-gradient(ellipse at 50% 100%,rgba(255,216,175,.95) 0%,rgba(255,172,132,.55) 34%,rgba(255,140,120,.18) 60%,rgba(255,140,120,0) 76%);
+    filter:blur(8px);
+    animation:rise 16s ease-in-out infinite alternate;
+  }
+  @keyframes rise{
+    from{transform:translateX(-50%) translateY(5vh)}
+    to{transform:translateX(-50%) translateY(-2vh)}
+  }
+  .stars{position:absolute;inset:0}
+  .star{
+    position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;
+    animation:tw 5s ease-in-out infinite;
+  }
+  @keyframes tw{
+    0%,100%{opacity:.12;transform:scale(.8)}
+    50%{opacity:.85;transform:scale(1.2)}
+  }
+  main{
+    position:relative;max-width:600px;margin:0 auto;
+    padding:0 22px calc(56px + env(safe-area-inset-bottom));
+  }
+  .hero{
+    min-height:100dvh;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;text-align:center;gap:14px;
+    padding:10vh 0 12vh;
+  }
+  .eyebrow{
+    margin:0;font-size:15px;font-weight:400;letter-spacing:.01em;
+    color:rgba(255,246,234,.75);
+  }
+  .name{
+    font-family:'Aref Ruqaa',serif;font-weight:700;
+    font-size:clamp(68px,23vw,124px);
+    line-height:1.35;margin:6px 0 0;
+    color:#fff8ee;
+    text-shadow:0 0 34px rgba(255,203,155,.5),0 2px 0 rgba(0,0,0,.12);
+  }
+  .sub{
+    margin:0;font-size:clamp(17px,4.6vw,20px);font-weight:300;line-height:2;
+    color:rgba(255,246,234,.92);max-width:26ch;
+  }
+  .hint{
+    margin-top:22px;font-size:20px;color:rgba(255,246,234,.45);
+    animation:bob 2.6s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0);opacity:.35}
+    50%{transform:translateY(7px);opacity:.7}
+  }
+  .block{padding:54px 0 8px}
+  h2{
+    margin:0 0 18px;font-size:clamp(20px,5.4vw,24px);font-weight:500;
+    text-align:center;color:rgba(255,246,234,.96);
+  }
+  .cards{display:grid;gap:14px}
+  .card{
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:20px;padding:20px 22px;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .card h3{margin:0 0 7px;font-size:19px;font-weight:700;color:#fff}
+  .card p{margin:0;font-size:16px;font-weight:300;line-height:1.9;color:rgba(255,246,234,.86)}
+  .note{
+    margin-top:6px;text-align:center;
+  }
+  .note p{
+    margin:0;font-size:clamp(17px,4.4vw,19px);font-weight:300;line-height:2;
+    color:rgba(255,246,234,.9);
+  }
+  button{
+    display:block;margin:24px auto 0;border:0;cursor:pointer;
+    font-family:inherit;font-size:17px;font-weight:700;color:#3a1f33;
+    padding:15px 36px;border-radius:999px;
+    background:linear-gradient(180deg,#ffd9b8,#ffb48f);
+    box-shadow:0 12px 30px rgba(255,150,120,.35),inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .18s ease,box-shadow .18s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button:active{transform:scale(.96);box-shadow:0 6px 18px rgba(255,150,120,.3)}
+  .secret{
+    max-height:0;opacity:0;overflow:hidden;
+    margin:0;padding:0 8px;text-align:center;
+    font-size:18px;font-weight:400;line-height:2;color:#ffe6cf;
+    transition:max-height .6s ease,opacity .6s ease,margin .6s ease;
+  }
+  .secret.show{max-height:240px;opacity:1;margin-top:22px}
+  footer{text-align:center;padding:52px 0 10px}
+  .close{
+    margin:0;font-size:clamp(17px,4.4vw,19px);font-weight:300;line-height:2;
+    color:rgba(255,246,234,.92);
+  }
+  .sign{
+    font-family:'Aref Ruqaa',serif;font-size:27px;margin:14px 0 0;color:#ffd9b8;
+  }
+  .reveal{
+    opacity:0;transform:translateY(18px);
+    transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .glow,.hint,.star{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="stars" id="stars"></div>
+  <div class="glow"></div>
+</div>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow reveal">حاجة صغيرة عملتها وأنا بفكر فيكي</p>
+    <h1 class="name reveal">شروق</h1>
+    <p class="sub reveal">اسمك معناه أول النور… وأنا مش حاسس إن ده صدفة.</p>
+    <div class="hint" aria-hidden="true">↓</div>
+  </section>
+
+  <section class="block">
+    <h2 class="reveal">تلات حاجات بتخلّي يومي أحلى</h2>
+    <div class="cards">
+      <div class="card reveal">
+        <h3>ضحكتك</h3>
+        <p>بتوصل قبل ما تكمّلي كلامك.</p>
+      </div>
+      <div class="card reveal">
+        <h3>كلامك</h3>
+        <p>حتى لو كلام عادي، بحس إنه بيتقال لي أنا.</p>
+      </div>
+      <div class="card reveal">
+        <h3>طيبتك</h3>
+        <p>بتخلي الواحد يرتاح من غير ما يحاول.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="note reveal">
+      <p>في كلام كتير لسه في دماغي… بس قلت أبدأ بحاجة صغيرة.</p>
+    </div>
+    <button id="btn" class="reveal" type="button">دوسي هنا</button>
+    <p id="secret" class="secret" aria-live="polite">لسه في كلام كتير… بس مش هقوله كله مرة واحدة 😌</p>
+  </section>
+
+  <footer>
+    <p class="close reveal">الصفحة دي ليكي إنتي بس، وأنا مبسوط إنك في يومي.</p>
+    <p class="sign reveal">— بودي</p>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var wrap = document.getElementById('stars');
+    var n = 26;
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('div');
+      s.className = 'star';
+      s.style.left = (Math.random() * 100).toFixed(2) + '%';
+      s.style.top = (Math.random() * 62).toFixed(2) + '%';
+      s.style.animationDelay = (Math.random() * 5).toFixed(2) + 's';
+      s.style.animationDuration = (3.5 + Math.random() * 3.5).toFixed(2) + 's';
+      var size = Math.random() < 0.25 ? 3 : 2;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      wrap.appendChild(s);
+    }
+
+    var items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    } else {
+      items.forEach(function (el) { el.classList.add('in'); });
+    }
+
+    var btn = document.getElementById('btn');
+    var secret = document.getElementById('secret');
+    btn.addEventListener('click', function () {
+      secret.classList.add('show');
+      btn.textContent = 'في كلام تاني؟ 😉';
+      secret.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  })();
+</script>
+</body>
+</html>
